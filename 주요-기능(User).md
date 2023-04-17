@@ -246,3 +246,123 @@ public class UserRepositoryImpl implements UserRepository {
 ![user_db](https://user-images.githubusercontent.com/97094897/232433593-3fbc0ca9-62af-407f-9882-9e33af34a196.png)
 
 </details>
+
+---
+
+### 🚩 로그인
+
+- 로그인 Form에서 Bean Validation을 통해 입력 값을 검증하여 형식에 맞지 않으면 화면에 Text를 뿌려줌
+- 입력한 Id값을 통해 DB에서 비밀번호를 가져와 `BCryptPasswordEncoder`를 통해 일치하는지 확인
+- 로그인 성공 시 세션(Session)을 생성하고, 지정된 페이지로 이동
+
+### 📑 Code
+
+<details markdown="1">
+<summary>LoginForm</summary>
+
+```java
+@Getter
+public class LoginForm {
+
+    @NotEmpty(message = "아이디를 입력해주세요.")
+    private String loginId;
+
+    @NotEmpty(message = "비밀번호를 입력해주세요.")
+    private String password;
+
+    public LoginForm(String loginId, String password) {
+        this.loginId = loginId;
+        this.password = password;
+    }
+}
+```
+
+</details>
+
+<details markdown="1">
+<summary>LoginController</summary>
+
+```java
+@Controller
+@RequiredArgsConstructor
+public class LoginController {
+
+    private final LoginService loginService;
+
+    @GetMapping("/login")
+    public String loginForm(@ModelAttribute("loginForm") LoginForm form) {
+        return "login/loginPage";
+    }
+
+    @PostMapping("/login")
+    public String login(@Valid @ModelAttribute("loginForm") LoginForm form, BindingResult bindingResult,
+                        @RequestParam(defaultValue = "/") String redirectURI, HttpServletRequest request) {
+
+        if(bindingResult.hasErrors()) {
+            return "login/loginPage";
+        }
+
+        FindUserDto loginUser;
+
+        try {
+            loginUser = loginService.login(form.getLoginId(), form.getPassword());
+        } catch(UserNotFoundException e) {
+            bindingResult.reject("loginFail", "아이디 또는 비밀번호가 일치하지 않습니다.");
+            return "login/loginPage";
+        }
+
+        /*
+        * 로그인 성공 로직
+        * 세션이 있으면 세션 반환, 없으면 신규 세션 생성
+        * */
+        HttpSession session = request.getSession();
+        User loginUser_entity = new User(loginUser.getUserName(), loginUser.getUserId(), loginUser.getPassword());
+
+        // 세션에 로그인 회원 정보 보관
+        session.setAttribute(SessionConst.LOGIN_USER, loginUser_entity);
+
+        return "redirect:" + redirectURI;
+    }
+
+    @PostMapping("/logout")
+    public String logout(HttpServletRequest request) {
+        HttpSession session = request.getSession(false);
+        if(session != null) {
+            session.invalidate();
+        }
+
+        return "redirect:/";
+    }
+}
+```
+
+</details>
+
+<details markdown="1">
+<summary>LoginService</summary>
+
+```java
+@Service
+@RequiredArgsConstructor
+@Transactional
+public class LoginService {
+    
+    private final UserRepository userRepository;
+
+    public FindUserDto login(String userId, String password) throws UserNotFoundException {
+
+        FindUserDto findUser = userRepository.findByUserId(userId).orElseThrow(UserNotFoundException::new);
+
+        BCryptPasswordEncoder encoder = new BCryptPasswordEncoder();
+        if(encoder.matches(password, findUser.getPassword())) {
+            return findUser;
+        } else {
+            throw new UserNotFoundException("비밀번호가 일치하지 않습니다.");
+        }
+    }
+}
+```
+
+</details>
+
+### 🎞️ View
