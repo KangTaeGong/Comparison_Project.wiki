@@ -2,7 +2,7 @@
 
 ### 🚩 회원가입
 
-- 회원가입 Form에서 Bean Validation을 통해 입력 값을 검증하여 형식에 맞지 않으면 화면에 Text를 뿌려줌
+- 회원가입 Form에서 Bean Validation을 통해 입력 값을 검증하여 형식에 맞지 않으면 화면에 Text를 뿌려준다.
   - `@GroupSequence`를 이용해서 검증 우선순위 설정
 - 회원 ID를 통해서 이미 존재하는 회원인지 확인
 - `BCryptPasswordEncoder`를 통해 비밀번호를 암호화 시켜서 저장
@@ -112,7 +112,6 @@ public class JoinController {
 @Service
 @RequiredArgsConstructor
 @Transactional
-@Slf4j
 public class UserService {
 
     private final UserRepository userRepository;
@@ -251,7 +250,7 @@ public class UserRepositoryImpl implements UserRepository {
 
 ### 🚩 로그인
 
-- 로그인 Form에서 Bean Validation을 통해 입력 값을 검증하여 형식에 맞지 않으면 화면에 Text를 뿌려줌
+- 로그인 Form에서 Bean Validation을 통해 입력 값을 검증하여 형식에 맞지 않으면 화면에 Text를 뿌려준다.
 - 입력한 Id값을 통해 DB에서 비밀번호를 가져와 `BCryptPasswordEncoder`를 통해 일치하는지 확인
 - 로그인 성공 시 Session을 생성하고, 지정된 페이지로 이동
 - Interceptor와 Session을 통해 페이지 강제 접근 방지
@@ -438,6 +437,200 @@ public class WebConfig implements WebMvcConfigurer {
 
 ### 🚩 MyPage(회원 탈퇴)
 
+- 회원 탈퇴가 가능하며, 로그인 시 생성한 Session에 저장된 정보를 토대로 회원 정보를 가져온다.
+  - `window.open()` 메서드를 통해 팝업창을 열어 회원 탈퇴 진행
+  - 팝업창에서 입력한 비밀번호와 DB에서 가져온 비밀번호가 일치하는지 `BCryptPasswordEncoder`를 통해 확인.
+- 사용자의 게시글, 영화 검색어 정보를 연관관계 매핑으로 가져와 화면에 뿌려준다.
+
 ### 📑 Code
+
+<details markdown="1">
+<summary>연관</summary>
+
+</details>
+
+
+<details markdown="1">
+<summary>MemberInfoController</summary>
+
+```java
+@Controller
+@RequiredArgsConstructor
+@RequestMapping("/memberInfo")
+public class MemberInfoController {
+
+    private final RecordService recordService;
+    private final UserService userService;
+
+    /*
+     * 회원 정보 화면
+     * 넘겨주는 model 값
+     *   - Session에서 가져온 회원 정보
+     *   - 사용자가 검색한 영화 제목 List
+     *   - 사용자가 작성한 게시글 List
+     * */
+    @GetMapping
+    public String memberInfoPage(Model model, HttpServletRequest request) {
+
+        User session_user = LoginSessionCheck.check_loginUser(request);
+
+        List<String> movieList = recordService.getMovieList(session_user);
+        List<RecordPostingDto> postingList = recordService.getPostingList(session_user);
+
+        model.addAttribute("user", session_user);
+        model.addAttribute("movies", movieList);
+        model.addAttribute("postings", postingList);
+
+        return "main/memberInfoPage";
+    }
+
+    @GetMapping("/popup")
+    public String deletePopup(@ModelAttribute("checkPassword")CheckPasswordDto dto) {
+        return "alert/deleteMember_popUp_Page";
+    }
+
+    /*
+    * 팝업창에서 진행하는 회원탈퇴 처리 로직
+    * */
+    @DeleteMapping("/popup/withdrawal_member")
+    public String membership_withdrawal(@ModelAttribute("checkPassword") CheckPasswordDto passwordDto, HttpServletRequest request,
+                                        BindingResult bindingResult, Model model) {
+        User session_user = LoginSessionCheck.check_loginUser(request);
+
+
+        // 회원 탈퇴 로직(성공 여부 : true/false)
+        Boolean check_password = userService.membership_withdrawal_checkPw(session_user, passwordDto.getPassword());
+
+        if (check_password) {
+            HttpSession session = request.getSession(false);
+            session.invalidate(); // 세션의 정보를 모두 삭제(로그인 회원 정보)
+            
+            model.addAttribute("data", new Message("회원 탈퇴가 완료되었습니다.", "/"));
+            return "alert/message";
+        }
+
+        bindingResult.reject("withdrawFail", "비밀번호가 일치하지 않습니다.");
+        model.addAttribute("checkPassword", passwordDto);
+        return "alert/deleteMember_popUp_Page";
+    }
+}
+```
+
+</details>
+
+<details markdown="1">
+<summary>memberInfoPage.html</summary>
+
+```html
+<!doctype html>
+<html lang="ko">
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" type="text/css" href="/css/member_info_style.css">
+    <link rel="stylesheet" type="text/css" href="/css/common.css">
+</head>
+<body>
+<div class="center">
+    <div class="image_box">
+        <img class="logo_img" th:src="@{/img/memberInfo_logo.png}">
+    </div>
+
+    <div class="title">
+        회원 정보
+    </div>
+
+    <div class="txt_field">
+        <div class="info_tag">
+            이름
+        </div>
+        <div class="info_txt">
+            <p th:text="${user.userName}"></p>
+        </div>
+    </div>
+
+    <div class="txt_field">
+        <div class="info_tag">
+            ID
+        </div>
+        <div class="info_txt">
+            <p th:text="${user.userId}">
+        </div>
+    </div>
+
+    <button class="button" onclick="button_click();">회원탈퇴</button>
+
+    <script>
+        let popupWidth = 460;
+        let popupHeight = 510;
+
+        let popupX = (window.screen.width / 2) - (popupWidth / 2);
+        let popupY = (window.screen.height / 2) - (popupHeight / 2) - 150;
+
+        function button_click() {
+            window.open('/memberInfo/popup', '회원탈퇴', 'width=' + popupWidth + ', height=' + popupHeight +
+            ', left=' + popupX + ', top=' + popupY);
+        }
+    </script>
+</div>
+
+<div class="user_record">
+    <div class="community_record">
+        <div class="record_title">
+            <p>게시글 작성 목록</p>
+        </div>
+
+        <div class="record_contents" th:if="${not #lists.isEmpty(postings)}" th:each="posting : ${postings}">
+            <a th:text="${posting.postingTitle}" th:href="@{/community/read/{postingId} (postingId = ${posting.postingId})}"></a>
+        </div>
+    </div>
+
+    <div class="search_record">
+        <div class="record_title">
+            <p>검색 목록</p>
+        </div>
+
+        <div class="record_contents" th:if="${not #lists.isEmpty(movies)}" th:each="movie : ${movies}">
+            <p th:text=${movie}></p>
+        </div>
+    </div>
+</div>
+</body>
+</html>
+```
+</details>
+
+<details markdown="1">
+<summary>UserService</summary>
+
+```java
+@Service
+@RequiredArgsConstructor
+@Transactional
+@Slf4j
+public class UserService {
+
+    private final UserRepository userRepository;
+    private final BCryptPasswordEncoder bCryptPasswordEncoder;
+
+    (...생략)
+
+    // 회원 탈퇴시 패스워드 확인 - 인코딩된 패스워드가 입력한 패스워드와 일치하는지 확인
+    public Boolean membership_withdrawal_checkPw(User sessionUser, String input_password) {
+
+        if(bCryptPasswordEncoder.matches(input_password, sessionUser.getPassword())) {
+            /*
+             * session에서 찾은 sessionUser는 id(PK)값이 없다.
+             * 그래서 sessionUser.getUserId()를 통해서 다시 값을 조회해서 PK값이 포함된 완전한 user의 값을 가져온다.
+             * */
+            User user = userRepository.loadUserByUserId(sessionUser.getUserId());
+            userRepository.deleteUser(user);
+            return true;
+        }
+        return false;
+    }
+}
+```
+
+</details>
 
 ### 🎞️ View
