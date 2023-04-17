@@ -445,7 +445,91 @@ public class WebConfig implements WebMvcConfigurer {
 ### 📑 Code
 
 <details markdown="1">
-<summary>연관</summary>
+<summary>Relational Mapping</summary>
+
+**User**
+```java
+@Entity
+@Getter
+@NoArgsConstructor
+public class User extends BaseTimeEntity{
+
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "USER_PK")
+    private Long id;
+    private String userName;
+    private String userId;
+    private String password;
+
+    @Enumerated(EnumType.STRING)
+    @Setter
+    private Role role;
+
+    // 회원 정보가 삭제되면 작성한 게시글과 영화 정보도 같이 삭제
+    @OneToMany(mappedBy = "user", orphanRemoval = true)
+    List<Movie> movies = new ArrayList<>();
+
+    @OneToMany(mappedBy = "user", orphanRemoval = true)
+    List<Posting> postings = new ArrayList<>();
+
+    (...Constructor)
+}
+```
+
+**Posting**
+```java
+@Entity
+@Getter
+@NoArgsConstructor
+public class Posting extends BaseTimeEntity {
+
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "posting_id")
+    private Long id;
+
+    private String title;   // 제목
+    private String content; // 내용
+    private String writer; //글쓴이
+    private int hits; // 조회수
+
+    private String password; // 수정, 삭제시 사용할 패스워드
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "USER_PK")
+    private User user;
+
+    (...Constructor)
+
+    // 조회수 ++
+    public void setHits(int hits) {
+        this.hits = hits;
+    }
+
+    // 게시글 수정시 사용
+    public void updateContent(String content) {
+        this.content = content;
+    }
+}
+```
+
+**Movie**
+```java
+@Entity
+@Getter
+@NoArgsConstructor
+public class Movie extends CreatedTimeEntity {
+
+    @Id @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    private String movie_title;
+
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "USER_PK")
+    private User user;
+
+    (...Constructor)
+}
+```
 
 </details>
 
