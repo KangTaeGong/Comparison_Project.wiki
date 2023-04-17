@@ -3,7 +3,7 @@
 ### 🚩 회원가입
 
 - 회원가입 Form에서 Bean Validation을 통해 입력 값을 검증하여 형식에 맞지 않으면 화면에 Text를 뿌려줌
- - @GroupSequence를 이용해서 검증 우선순위 설정
+  - `@GroupSequence`를 이용해서 검증 우선순위 설정
 - 회원 ID를 통해서 이미 존재하는 회원인지 확인
 - `BCryptPasswordEncoder`를 통해 비밀번호를 암호화 시켜서 저장
 
@@ -253,7 +253,9 @@ public class UserRepositoryImpl implements UserRepository {
 
 - 로그인 Form에서 Bean Validation을 통해 입력 값을 검증하여 형식에 맞지 않으면 화면에 Text를 뿌려줌
 - 입력한 Id값을 통해 DB에서 비밀번호를 가져와 `BCryptPasswordEncoder`를 통해 일치하는지 확인
-- 로그인 성공 시 세션(Session)을 생성하고, 지정된 페이지로 이동
+- 로그인 성공 시 Session을 생성하고, 지정된 페이지로 이동
+- Interceptor와 Session을 통해 페이지 강제 접근 방지
+  - 인증되지 않은 사용자가 접근 시 로그인 페이지로 이동
 
 ### 📑 Code
 
@@ -364,5 +366,78 @@ public class LoginService {
 ```
 
 </details>
+
+<details markdown="1">
+<summary>Interceptor 관련</summary>
+
+**LoginCheckInterceptor**
+```java
+public class LoginCheckInterceptor implements HandlerInterceptor {
+    
+    @Override
+    public boolean preHandle(HttpServletRequest request, HttpServletResponse response, Object handler) throws Exception {
+        String requestURI = request.getRequestURI();
+
+        HttpSession session = request.getSession(false);
+        
+        if(session == null || session.getAttribute(SessionConst.LOGIN_USER) == null) {
+
+            /*
+            * 인증이 필요한 페이지를 URL로 직접 접근시 LoginForm으로 이동
+            * requestURI를 넘겨줌으로 써 로그인이 완료되면 직전에 보고 있던 화면으로 redirect
+            * 게시글 수정, 삭제를 강제로 접근시 LoginForm으로 이동하고, 인증이 완료되면 게시판 list로 이동
+            * */
+            if(requestURI.contains("/modify") || requestURI.contains("/delete")) {
+                response.sendRedirect("/login?redirectURI=" + "/community/list");
+                return false;
+            }
+            response.sendRedirect("/login?redirectURI=" + requestURI);
+            return false;
+        }
+
+        // 로그인 이후에 강제로 접속 시 list화면으로 내보냄
+        if(requestURI.contains("/modify") || requestURI.contains("/delete")) {
+            if (PostingController.check_posting == null) {
+                response.sendRedirect("/community/list");
+                return false;
+            }
+
+        }
+        return true;
+    }
+}
+```
+
+**WebConfig**
+```java
+@Configuration
+public class WebConfig implements WebMvcConfigurer {
+
+    @Override
+    public void addInterceptors(InterceptorRegistry registry) {
+        registry.addInterceptor(new LoginCheckInterceptor())
+                .order(1)
+                .addPathPatterns("/community/**", "/memberInfo/**")
+                .excludePathPatterns("/community/list", "/community/read/*");
+    }
+}
+```
+
+</details>
+
+### 🎞️ View
+
+<details markdown="1">
+<summary>LoginPage</summary>
+
+![new_login](https://user-images.githubusercontent.com/97094897/232442160-9ce031de-05c2-4fb0-ae26-4803ffbb8493.png)
+
+</details>
+
+---
+
+### 🚩 MyPage(회원 탈퇴)
+
+### 📑 Code
 
 ### 🎞️ View
