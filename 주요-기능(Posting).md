@@ -579,3 +579,25 @@ public class PostingRepositoryImpl implements PostingRepository {
 </details>
 
 ### 🎞️ View
+
+<details markdown="1">
+<summary>communityRead</summary>
+
+![new_community_read](https://user-images.githubusercontent.com/97094897/232745460-16b58f3b-7f0c-4db2-9a87-4ae06b321aca.png)
+
+</details>
+
+<details markdown="1">
+<summary>communityWrite</summary>
+
+![new_community_write](https://user-images.githubusercontent.com/97094897/232745473-ce75bb0a-67a8-4cb3-9475-e989f06b3e41.png)
+
+</details>
+
+<details markdown="1">
+<summary>communityModify</summary>
+
+![new_community_modify](https://user-images.githubusercontent.com/97094897/232746122-dad5ef90-a9d4-4aa3-8b10-efc732b3d73a.png)
+
+</details>
+
