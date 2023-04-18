@@ -718,3 +718,15 @@ public class UserService {
 </details>
 
 ### 🎞️ View
+
+<details markdown="1">
+<summary>MyPage</summary>
+
+![memberInfoPage](https://user-images.githubusercontent.com/97094897/232719603-88cde3ca-cdf5-4269-ace7-853075e9420a.png)
+
+<br>
+
+![memberInfoPage_popup](https://user-images.githubusercontent.com/97094897/232719687-ac38436a-e39d-42ba-a8b7-c3f91e74a438.png)
+
+</details>
+
