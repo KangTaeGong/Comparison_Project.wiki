@@ -10,7 +10,7 @@
 ### 📑 Code
 
 <details markdown="1">
-<summary>JoinForm</summary>
+<summary>JoinForm.java</summary>
 
 ```java
 @Getter
@@ -62,7 +62,7 @@ public interface ValidationSequence {
 </details>
 
 <details markdown="1">
-<summary>JoinController</summary>
+<summary>JoinController.java</summary>
 
 ```java
 @Controller
@@ -106,7 +106,7 @@ public class JoinController {
 </details>
 
 <details markdown="1">
-<summary>UserService</summary>
+<summary>UserService.java</summary>
 
 ```java
 @Service
@@ -151,7 +151,7 @@ public class UserService {
 </details>
 
 <details markdown="1">
-<summary>UserRepository</summary>
+<summary>UserRepository.java</summary>
 
 **UserRepository**
 ```java
@@ -259,7 +259,7 @@ public class UserRepositoryImpl implements UserRepository {
 ### 📑 Code
 
 <details markdown="1">
-<summary>LoginForm</summary>
+<summary>LoginForm.java</summary>
 
 ```java
 @Getter
@@ -281,7 +281,7 @@ public class LoginForm {
 </details>
 
 <details markdown="1">
-<summary>LoginController</summary>
+<summary>LoginController.java</summary>
 
 ```java
 @Controller
@@ -340,7 +340,7 @@ public class LoginController {
 </details>
 
 <details markdown="1">
-<summary>LoginService</summary>
+<summary>LoginService.java</summary>
 
 ```java
 @Service
@@ -535,7 +535,7 @@ public class Movie extends CreatedTimeEntity {
 
 
 <details markdown="1">
-<summary>MemberInfoController</summary>
+<summary>MemberInfoController.java</summary>
 
 ```java
 @Controller
@@ -684,7 +684,7 @@ public class MemberInfoController {
 </details>
 
 <details markdown="1">
-<summary>UserService</summary>
+<summary>UserService.java</summary>
 
 ```java
 @Service
