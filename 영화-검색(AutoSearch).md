@@ -1,12 +1,12 @@
 <br>
 
-## 전체 흐름
+## ✅전체 흐름
 
 ![main](https://user-images.githubusercontent.com/97094897/237063304-f6ec6033-a4bc-4b2b-9ee9-01a11576191f.png)
 
 <br>
 
-## Controller
+## ✅Controller
 
 ![controller](https://user-images.githubusercontent.com/97094897/237063371-3ce7cbc3-4d2f-41a2-8f2e-00dc81ff2c80.png)
 
@@ -59,7 +59,7 @@ public class MainServiceController {
 
 <br>
 
-## MainService 
+## ✅MainService 
 
 ![service](https://user-images.githubusercontent.com/97094897/237063384-b3f9a4c3-05ec-4cc2-b56c-f86e565dd241.png)
 
@@ -137,7 +137,7 @@ public class MainService {
 
 <br>
 
-## NaverMovieApiService
+## ✅NaverMovieApiService
 
 ![naverMovieApiService](https://user-images.githubusercontent.com/97094897/237063412-b64ca74c-e67e-49b4-9d5d-70a7116f3714.png)
 
@@ -145,7 +145,7 @@ public class MainService {
 
 <br>
 
-## 결과
+## ✅결과
 
 ![fin](https://user-images.githubusercontent.com/97094897/237063518-61289f86-7c36-431a-8657-bbeb617aba30.png)
 
