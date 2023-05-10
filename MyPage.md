@@ -53,7 +53,7 @@ public class MemberInfoController {
 ```
 </details>
 
-## 📎<a href="https://kangtaegong.github.io/project/Project_Report_17/#memberinfocontroller">Blog</a>
+## 📎<a href="https://kangtaegong.github.io/project/Project_Report_17/#memberinfocontroller">BLOG</a>
 <br>
 
 ## ✅Service
@@ -118,7 +118,7 @@ public class RecordService {
 ```
 </details>
 
-## 📎<a href="https://kangtaegong.github.io/project/Project_Report_17/#recordservice">Blog</a>
+## 📎<a href="https://kangtaegong.github.io/project/Project_Report_17/#recordservice">BLOG</a>
 
 <br>
 
@@ -184,7 +184,7 @@ public class RecordRepositoryCustomImpl implements RecordRepositoryCustom{
 
 </details>
 
-## 📎<a href="https://kangtaegong.github.io/project/Project_Report_16/#recordrepository">Blog</a>
+## 📎<a href="https://kangtaegong.github.io/project/Project_Report_16/#recordrepository">BLOG</a>
 
 <br>
 
