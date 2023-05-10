@@ -1,12 +1,12 @@
 <br>
 
-## 전체 흐름
+## ✅전체 흐름
 
 ![myPage](https://user-images.githubusercontent.com/97094897/235878485-efc6da6b-e31a-42f8-87be-2396f43e43e5.png)
 
 <br>
 
-## Controller
+## ✅Controller
 
 ![myPage_controller](https://user-images.githubusercontent.com/97094897/235878635-06c30dc4-7469-4f74-9734-439dbf0366c2.png)
 
@@ -53,9 +53,10 @@ public class MemberInfoController {
 ```
 </details>
 
+## 📎<a href="https://kangtaegong.github.io/project/Project_Report_17/#memberinfocontroller">Blog</a>
 <br>
 
-## Service
+## ✅Service
 
 ![myPage_recordService](https://user-images.githubusercontent.com/97094897/235878963-15c3c438-cba4-45d4-8227-895bff8c3b71.png)
 
@@ -117,9 +118,11 @@ public class RecordService {
 ```
 </details>
 
+## 📎<a href="https://kangtaegong.github.io/project/Project_Report_17/#recordservice">Blog</a>
+
 <br>
 
-## Repository
+## ✅Repository
 
 ![myPage_repository](https://user-images.githubusercontent.com/97094897/235878972-67e46dde-960c-49d1-8889-626e3fecce95.png)
 
@@ -180,6 +183,8 @@ public class RecordRepositoryCustomImpl implements RecordRepositoryCustom{
 ```
 
 </details>
+
+## 📎<a href="https://kangtaegong.github.io/project/Project_Report_16/#recordrepository">Blog</a>
 
 <br>
 
