@@ -141,7 +141,7 @@ public class MainService {
 
 ![naverMovieApiService](https://user-images.githubusercontent.com/97094897/237063412-b64ca74c-e67e-49b4-9d5d-70a7116f3714.png)
 
-### Naver API를 이용한 검색
+- **Naver API를 이용한 검색**
 - `MainService`에서 넘어온 URL 파라미터를 API의 Base URL과 합쳐서 최종적인 URL 제작
 - 발급 받은 id, secret을 통해 Connection 연결
 - `json-simple` 라이브러리를 이용해 API를 통해 받아오는 문자열 값을 Json 형태로 변경
