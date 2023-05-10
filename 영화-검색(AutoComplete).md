@@ -26,8 +26,8 @@ public class MainServiceController {
     private final RecordService recordService;
 
     /*
-    * AutoSearch 기능 관련 메소드
-    * 사용자가 입력한 값에 따른 결과값(autoSearch 기능)을 화면단에 보여주는 메소드
+    * AutoComplete 기능 관련 메소드
+    * 사용자가 입력한 값에 따른 결과값(AutoComplete 기능)을 화면단에 보여주는 메소드
     * */
     @GetMapping(value = "/autoSearch", produces = "application/json; charset=UTF-8")
     @ResponseBody
@@ -441,7 +441,7 @@ public class NaverMovieApiService {
 ## 🎞️ View
 
 <details markdown="1">
-<summary>AutoSearch</summary>
+<summary>AutoComplete</summary>
 
 ![autoSearch](https://user-images.githubusercontent.com/97094897/237062690-c689b4e2-0439-43bf-aba8-3ce922b0d892.png)
 
