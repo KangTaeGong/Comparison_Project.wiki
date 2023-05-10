@@ -55,7 +55,7 @@ public class MainServiceController {
 ```
 </details>
 
-## 📎<a href="https://kangtaegong.github.io/project/Project_Report_10/#mainservicecontroller---searchitem">Blog</a>
+## 📎<a href="https://kangtaegong.github.io/project/Project_Report_10/#mainservicecontroller---searchitem">BLOG</a>
 
 <br>
 
@@ -133,7 +133,7 @@ public class MainService {
 ```
 </details>
 
-## 📎<a href="https://kangtaegong.github.io/project/Project_Report_10/#mainservicejava---autosearchservice">Blog</a>
+## 📎<a href="https://kangtaegong.github.io/project/Project_Report_10/#mainservicejava---autosearchservice">BLOG</a>
 
 <br>
 
@@ -236,7 +236,7 @@ public class NaverMovieApiService {
 ```
 </details>
 
-## 📎<a href="https://kangtaegong.github.io/project/Project_Report_9/#navermovieapiservice">Blog</a>
+## 📎<a href="https://kangtaegong.github.io/project/Project_Report_9/#navermovieapiservice">BLOG</a>
 
 <br>
 
@@ -434,7 +434,7 @@ public class NaverMovieApiService {
 ```
 </details>
 
-## 📎<a href="https://kangtaegong.github.io/project/Project_Report_10/#mainpagehtml---ajax-%EC%A0%81%EC%9A%A9">Blog</a>
+## 📎<a href="https://kangtaegong.github.io/project/Project_Report_10/#mainpagehtml---ajax-%EC%A0%81%EC%9A%A9">BLOG</a>
 
 <br>
 
