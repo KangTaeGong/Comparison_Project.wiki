@@ -171,4 +171,15 @@ public interface RecordRepository extends JpaRepository<Movie, Long>, RecordRepo
 
 <br>
 
+## 🎞️ View
+
+<details markdown="1">
+<summary>Spring Batch</summary>
+
+![tables](https://user-images.githubusercontent.com/97094897/233325239-fec95b36-d1b6-4aea-bbdb-e50066d05c04.png)
+
+</details>
+
+<br>
+
 ## 📎<a href="https://kangtaegong.github.io/project/Project_Report_18/#%EC%98%81%ED%99%94-%EA%B2%80%EC%83%89%EA%B8%B0%EB%A1%9D-%EA%B4%80%EB%A6%AC">BLOG</a>
