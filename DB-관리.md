@@ -1,6 +1,6 @@
 <br>
 
-## 전체 흐름
+## ✅전체 흐름
 
 ![main](https://github.com/KangTaeGong/Comparison_Project/assets/97094897/06b3cf27-841b-40bf-8fa7-e8af7ac49d0e)
 
@@ -8,7 +8,7 @@
 
 <br>
 
-## BatchScheduler
+## ✅BatchScheduler
 
 ![scheduler](https://github.com/KangTaeGong/Comparison_Project/assets/97094897/b63fcb6c-6e5e-4ab0-a4a4-78f930b253a9)
 
@@ -58,7 +58,7 @@ public class BatchScheduler {
 
 <br>
 
-## BatchConfig
+## ✅BatchConfig
 
 ![config](https://github.com/KangTaeGong/Comparison_Project/assets/97094897/5dade22c-6254-4613-ad74-afdcdf50dc1e)
 
@@ -116,7 +116,7 @@ public class BatchConfig {
 
 <br>
 
-## Service
+## ✅Service
 
 ![service](https://github.com/KangTaeGong/Comparison_Project/assets/97094897/a42910b4-1cde-4ac7-8ee2-d24a4a701be3)
 
@@ -151,7 +151,7 @@ public class RecordService {
 
 <br>
 
-## Repository
+## ✅Repository
 
 ![repository](https://github.com/KangTaeGong/Comparison_Project/assets/97094897/1c2c8353-6339-4e4c-a1a2-0e0d0aa9957d)
 
@@ -171,4 +171,4 @@ public interface RecordRepository extends JpaRepository<Movie, Long>, RecordRepo
 
 <br>
 
-## <a href="https://kangtaegong.github.io/project/Project_Report_18/#%EC%98%81%ED%99%94-%EA%B2%80%EC%83%89%EA%B8%B0%EB%A1%9D-%EA%B4%80%EB%A6%AC">BLOG</a>
+## 📎<a href="https://kangtaegong.github.io/project/Project_Report_18/#%EC%98%81%ED%99%94-%EA%B2%80%EC%83%89%EA%B8%B0%EB%A1%9D-%EA%B4%80%EB%A6%AC">BLOG</a>
